@@ -922,13 +922,16 @@
 		<tr>
 			<td>
 				<xsl:choose>
-					<xsl:when test="name() = 'Reduction'">
+					<xsl:when test="local-name() = 'Reduction'">
 					Abschlag
 				</xsl:when>
 					<xsl:otherwise>
 				    Aufschlag
 				</xsl:otherwise>
 				</xsl:choose>
+				<xsl:if test="eb:Comment">
+					(<xsl:value-of select="eb:Comment"/>)
+				</xsl:if>
 			</td>
 			<td>
 				<p class="text-right">
@@ -964,7 +967,7 @@
 	<xsl:template match="eb:ReductionAndSurchargeListLineItemDetails/eb:ReductionListLineItem | eb:ReductionAndSurchargeListLineItemDetails/eb:SurchargeListLineItem">
 		<strong>
 			<xsl:choose>
-				<xsl:when test="name() = 'ReductionListLineItem'">
+				<xsl:when test="local-name() = 'ReductionListLineItem'">
 					Abschlag:
 				</xsl:when>
 				<xsl:otherwise>
