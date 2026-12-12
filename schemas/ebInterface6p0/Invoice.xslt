@@ -1054,7 +1054,7 @@
     <tr>
       <td>
         <xsl:choose>
-          <xsl:when test="name() = 'Reduction'">Abschlag</xsl:when>
+          <xsl:when test="local-name() = 'Reduction'">Abschlag</xsl:when>
           <xsl:otherwise>Aufschlag</xsl:otherwise>
         </xsl:choose>
       </td>
@@ -1101,7 +1101,7 @@
   <xsl:template match="eb:ReductionAndSurchargeListLineItemDetails/eb:ReductionListLineItem | eb:ReductionAndSurchargeListLineItemDetails/eb:SurchargeListLineItem">
     <strong>
       <xsl:choose>
-        <xsl:when test="name() = 'ReductionListLineItem'">Abschlag:</xsl:when>
+        <xsl:when test="local-name() = 'ReductionListLineItem'">Abschlag:</xsl:when>
         <xsl:otherwise>Aufschlag:</xsl:otherwise>
       </xsl:choose>
     </strong>
